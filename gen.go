@@ -1,7 +1,7 @@
 package gopkg
 
 import (
-	_ "connectrpc.com/connect"
+	_ "connectrpc.com/connect/v2"
 	_ "google.golang.org/protobuf/proto"
 )
 
