@@ -24,6 +24,17 @@ const (
 // reflection-formatted method names, remove the leading slash and convert the remaining slash to a
 // period.
 const (
+	// UserServiceSignUpProcedure is the procedure name of the UserService's SignUp RPC.
+	UserServiceSignUpProcedure = "/user.v1.UserService/SignUp"
+	// UserServiceSignInProcedure is the procedure name of the UserService's SignIn RPC.
+	UserServiceSignInProcedure = "/user.v1.UserService/SignIn"
+	// UserServiceSignOutProcedure is the procedure name of the UserService's SignOut RPC.
+	UserServiceSignOutProcedure = "/user.v1.UserService/SignOut"
+	// UserServiceGetUserDetailProcedure is the procedure name of the UserService's GetUserDetail RPC.
+	UserServiceGetUserDetailProcedure = "/user.v1.UserService/GetUserDetail"
+	// UserServiceGetUserResourceProcedure is the procedure name of the UserService's GetUserResource
+	// RPC.
+	UserServiceGetUserResourceProcedure = "/user.v1.UserService/GetUserResource"
 	// UserServiceListUserProcedure is the procedure name of the UserService's ListUser RPC.
 	UserServiceListUserProcedure = "/user.v1.UserService/ListUser"
 	// UserServiceCreateUserProcedure is the procedure name of the UserService's CreateUser RPC.
@@ -35,6 +46,41 @@ const (
 )
 
 var (
+	userServiceSignUpSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     v1.File_user_v1_user_service_proto.Services().ByName("UserService").Methods().ByName("SignUp"),
+			Procedure:  UserServiceSignUpProcedure,
+		}
+	})
+	userServiceSignInSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     v1.File_user_v1_user_service_proto.Services().ByName("UserService").Methods().ByName("SignIn"),
+			Procedure:  UserServiceSignInProcedure,
+		}
+	})
+	userServiceSignOutSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     v1.File_user_v1_user_service_proto.Services().ByName("UserService").Methods().ByName("SignOut"),
+			Procedure:  UserServiceSignOutProcedure,
+		}
+	})
+	userServiceGetUserDetailSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     v1.File_user_v1_user_service_proto.Services().ByName("UserService").Methods().ByName("GetUserDetail"),
+			Procedure:  UserServiceGetUserDetailProcedure,
+		}
+	})
+	userServiceGetUserResourceSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     v1.File_user_v1_user_service_proto.Services().ByName("UserService").Methods().ByName("GetUserResource"),
+			Procedure:  UserServiceGetUserResourceProcedure,
+		}
+	})
 	userServiceListUserSpec = sync.OnceValue(func() connect.Spec {
 		return connect.Spec{
 			StreamType: connect.StreamTypeUnary,
@@ -67,6 +113,11 @@ var (
 
 // UserServiceClient is a client for the user.v1.UserService service.
 type UserServiceClient interface {
+	SignUp(context.Context, *v1.SignUpRequest) (*v1.SignUpResponse, error)
+	SignIn(context.Context, *v1.SignInRequest) (*v1.SignInResponse, error)
+	SignOut(context.Context, *v1.SignOutRequest) (*v1.SignOutResponse, error)
+	GetUserDetail(context.Context, *v1.GetUserDetailRequest) (*v1.GetUserDetailResponse, error)
+	GetUserResource(context.Context, *v1.GetUserResourceRequest) (*v1.GetUserResourceResponse, error)
 	ListUser(context.Context, *v1.ListUserRequest) (*v1.ListUserResponse, error)
 	CreateUser(context.Context, *v1.CreateUserRequest) (*v1.CreateUserResponse, error)
 	UpdateUser(context.Context, *v1.UpdateUserRequest) (*v1.UpdateUserResponse, error)
@@ -81,6 +132,11 @@ func NewUserServiceClient(client *connect.Client) UserServiceClient {
 
 // UserServiceHandler is an implementation of the user.v1.UserService service.
 type UserServiceHandler interface {
+	SignUp(context.Context, *v1.SignUpRequest) (*v1.SignUpResponse, error)
+	SignIn(context.Context, *v1.SignInRequest) (*v1.SignInResponse, error)
+	SignOut(context.Context, *v1.SignOutRequest) (*v1.SignOutResponse, error)
+	GetUserDetail(context.Context, *v1.GetUserDetailRequest) (*v1.GetUserDetailResponse, error)
+	GetUserResource(context.Context, *v1.GetUserResourceRequest) (*v1.GetUserResourceResponse, error)
 	ListUser(context.Context, *v1.ListUserRequest) (*v1.ListUserResponse, error)
 	CreateUser(context.Context, *v1.CreateUserRequest) (*v1.CreateUserResponse, error)
 	UpdateUser(context.Context, *v1.UpdateUserRequest) (*v1.UpdateUserResponse, error)
@@ -91,6 +147,11 @@ type UserServiceHandler interface {
 func RegisterUserServiceHandler(server *connect.Server, svc UserServiceHandler) {
 	adapter := userServiceHandler{svc: svc}
 	server.Register(
+		connect.Method{Spec: userServiceSignUpSpec(), Handler: adapter.signUp},
+		connect.Method{Spec: userServiceSignInSpec(), Handler: adapter.signIn},
+		connect.Method{Spec: userServiceSignOutSpec(), Handler: adapter.signOut},
+		connect.Method{Spec: userServiceGetUserDetailSpec(), Handler: adapter.getUserDetail},
+		connect.Method{Spec: userServiceGetUserResourceSpec(), Handler: adapter.getUserResource},
 		connect.Method{Spec: userServiceListUserSpec(), Handler: adapter.listUser},
 		connect.Method{Spec: userServiceCreateUserSpec(), Handler: adapter.createUser},
 		connect.Method{Spec: userServiceUpdateUserSpec(), Handler: adapter.updateUser},
@@ -100,6 +161,26 @@ func RegisterUserServiceHandler(server *connect.Server, svc UserServiceHandler) 
 
 // UnimplementedUserServiceHandler returns CodeUnimplemented from all methods.
 type UnimplementedUserServiceHandler struct{}
+
+func (UnimplementedUserServiceHandler) SignUp(context.Context, *v1.SignUpRequest) (*v1.SignUpResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, "user.v1.UserService.SignUp is not implemented")
+}
+
+func (UnimplementedUserServiceHandler) SignIn(context.Context, *v1.SignInRequest) (*v1.SignInResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, "user.v1.UserService.SignIn is not implemented")
+}
+
+func (UnimplementedUserServiceHandler) SignOut(context.Context, *v1.SignOutRequest) (*v1.SignOutResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, "user.v1.UserService.SignOut is not implemented")
+}
+
+func (UnimplementedUserServiceHandler) GetUserDetail(context.Context, *v1.GetUserDetailRequest) (*v1.GetUserDetailResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, "user.v1.UserService.GetUserDetail is not implemented")
+}
+
+func (UnimplementedUserServiceHandler) GetUserResource(context.Context, *v1.GetUserResourceRequest) (*v1.GetUserResourceResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, "user.v1.UserService.GetUserResource is not implemented")
+}
 
 func (UnimplementedUserServiceHandler) ListUser(context.Context, *v1.ListUserRequest) (*v1.ListUserResponse, error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, "user.v1.UserService.ListUser is not implemented")
@@ -119,6 +200,46 @@ func (UnimplementedUserServiceHandler) DeleteUser(context.Context, *v1.DeleteUse
 
 type userServiceClient struct {
 	client *connect.Client
+}
+
+func (c *userServiceClient) SignUp(ctx context.Context, req *v1.SignUpRequest) (*v1.SignUpResponse, error) {
+	var res v1.SignUpResponse
+	if err := c.client.CallUnary(ctx, userServiceSignUpSpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+func (c *userServiceClient) SignIn(ctx context.Context, req *v1.SignInRequest) (*v1.SignInResponse, error) {
+	var res v1.SignInResponse
+	if err := c.client.CallUnary(ctx, userServiceSignInSpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+func (c *userServiceClient) SignOut(ctx context.Context, req *v1.SignOutRequest) (*v1.SignOutResponse, error) {
+	var res v1.SignOutResponse
+	if err := c.client.CallUnary(ctx, userServiceSignOutSpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+func (c *userServiceClient) GetUserDetail(ctx context.Context, req *v1.GetUserDetailRequest) (*v1.GetUserDetailResponse, error) {
+	var res v1.GetUserDetailResponse
+	if err := c.client.CallUnary(ctx, userServiceGetUserDetailSpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+func (c *userServiceClient) GetUserResource(ctx context.Context, req *v1.GetUserResourceRequest) (*v1.GetUserResourceResponse, error) {
+	var res v1.GetUserResourceResponse
+	if err := c.client.CallUnary(ctx, userServiceGetUserResourceSpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
 }
 
 func (c *userServiceClient) ListUser(ctx context.Context, req *v1.ListUserRequest) (*v1.ListUserResponse, error) {
@@ -154,6 +275,66 @@ func (c *userServiceClient) DeleteUser(ctx context.Context, req *v1.DeleteUserRe
 }
 
 type userServiceHandler struct{ svc UserServiceHandler }
+
+func (h userServiceHandler) signUp(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v1.SignUpRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.SignUp(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
+}
+
+func (h userServiceHandler) signIn(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v1.SignInRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.SignIn(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
+}
+
+func (h userServiceHandler) signOut(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v1.SignOutRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.SignOut(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
+}
+
+func (h userServiceHandler) getUserDetail(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v1.GetUserDetailRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.GetUserDetail(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
+}
+
+func (h userServiceHandler) getUserResource(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v1.GetUserResourceRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.GetUserResource(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
+}
 
 func (h userServiceHandler) listUser(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
 	var req v1.ListUserRequest
