@@ -8,6 +8,7 @@ package accessv1
 
 import (
 	v1 "github.com/librehygieia/gopkg/common/v1"
+	_ "github.com/srikrsna/protoc-gen-gotag/tagger"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	structpb "google.golang.org/protobuf/types/known/structpb"
@@ -74,9 +75,9 @@ func (Effect) EnumDescriptor() ([]byte, []int) {
 
 type Permission struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            *v1.UUID               `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Id            *v1.UUID               `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty" bun:"type:uuid"`
 	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	Resource      *structpb.Value        `protobuf:"bytes,3,opt,name=resource,proto3" json:"resource,omitempty"`
+	Resource      *structpb.Value        `protobuf:"bytes,3,opt,name=resource,proto3" json:"resource,omitempty" bun:"type:jsonb"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -136,12 +137,12 @@ var File_access_v1_permission_proto protoreflect.FileDescriptor
 
 const file_access_v1_permission_proto_rawDesc = "" +
 	"\n" +
-	"\x1aaccess/v1/permission.proto\x12\taccess.v1\x1a\x14common/v1/uuid.proto\x1a\x1cgoogle/protobuf/struct.proto\"u\n" +
+	"\x1aaccess/v1/permission.proto\x12\taccess.v1\x1a\x14common/v1/uuid.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x13tagger/tagger.proto\"\xa2\x01\n" +
 	"\n" +
-	"Permission\x12\x1f\n" +
-	"\x02id\x18\x01 \x01(\v2\x0f.common.v1.UUIDR\x02id\x12\x12\n" +
-	"\x04name\x18\x02 \x01(\tR\x04name\x122\n" +
-	"\bresource\x18\x03 \x01(\v2\x16.google.protobuf.ValueR\bresource*C\n" +
+	"Permission\x125\n" +
+	"\x02id\x18\x01 \x01(\v2\x0f.common.v1.UUIDB\x14\x9a\x84\x9e\x03\x0fbun:\"type:uuid\"R\x02id\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12I\n" +
+	"\bresource\x18\x03 \x01(\v2\x16.google.protobuf.ValueB\x15\x9a\x84\x9e\x03\x10bun:\"type:jsonb\"R\bresource*C\n" +
 	"\x06Effect\x12\x16\n" +
 	"\x12EFFECT_UNSPECIFIED\x10\x00\x12\x10\n" +
 	"\fEFFECT_ALLOW\x10\x01\x12\x0f\n" +

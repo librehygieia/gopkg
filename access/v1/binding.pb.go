@@ -8,6 +8,7 @@ package accessv1
 
 import (
 	v1 "github.com/librehygieia/gopkg/common/v1"
+	_ "github.com/srikrsna/protoc-gen-gotag/tagger"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -24,9 +25,9 @@ const (
 
 type Binding struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            *v1.UUID               `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	UserId        *v1.UUID               `protobuf:"bytes,2,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
-	RoleId        *v1.UUID               `protobuf:"bytes,3,opt,name=role_id,json=roleId,proto3" json:"role_id,omitempty"`
+	Id            *v1.UUID               `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty" bun:"type:uuid"`
+	UserId        *v1.UUID               `protobuf:"bytes,2,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty" bun:"type:uuid"`
+	RoleId        *v1.UUID               `protobuf:"bytes,3,opt,name=role_id,json=roleId,proto3" json:"role_id,omitempty" bun:"type:uuid"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -86,11 +87,11 @@ var File_access_v1_binding_proto protoreflect.FileDescriptor
 
 const file_access_v1_binding_proto_rawDesc = "" +
 	"\n" +
-	"\x17access/v1/binding.proto\x12\taccess.v1\x1a\x14common/v1/uuid.proto\"~\n" +
-	"\aBinding\x12\x1f\n" +
-	"\x02id\x18\x01 \x01(\v2\x0f.common.v1.UUIDR\x02id\x12(\n" +
-	"\auser_id\x18\x02 \x01(\v2\x0f.common.v1.UUIDR\x06userId\x12(\n" +
-	"\arole_id\x18\x03 \x01(\v2\x0f.common.v1.UUIDR\x06roleIdB\x94\x01\n" +
+	"\x17access/v1/binding.proto\x12\taccess.v1\x1a\x14common/v1/uuid.proto\x1a\x13tagger/tagger.proto\"\xc0\x01\n" +
+	"\aBinding\x125\n" +
+	"\x02id\x18\x01 \x01(\v2\x0f.common.v1.UUIDB\x14\x9a\x84\x9e\x03\x0fbun:\"type:uuid\"R\x02id\x12>\n" +
+	"\auser_id\x18\x02 \x01(\v2\x0f.common.v1.UUIDB\x14\x9a\x84\x9e\x03\x0fbun:\"type:uuid\"R\x06userId\x12>\n" +
+	"\arole_id\x18\x03 \x01(\v2\x0f.common.v1.UUIDB\x14\x9a\x84\x9e\x03\x0fbun:\"type:uuid\"R\x06roleIdB\x94\x01\n" +
 	"\rcom.access.v1B\fBindingProtoP\x01Z0github.com/librehygieia/gopkg/access/v1;accessv1\xa2\x02\x03AXX\xaa\x02\tAccess.V1\xca\x02\tAccess\\V1\xe2\x02\x15Access\\V1\\GPBMetadata\xea\x02\n" +
 	"Access::V1b\x06proto3"
 
