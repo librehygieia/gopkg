@@ -1,0 +1,7 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+
+[tools]
+"buf" = "1.75.0"
+"go" = "1.27.4"
+"golangci-lint" = "2.15.0"
+"go:github.com/srikrsna/protoc-gen-gotag" = "1.0.2"
