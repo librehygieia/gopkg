@@ -8,6 +8,7 @@ package accessv1
 
 import (
 	v1 "github.com/librehygieia/gopkg/common/v1"
+	_ "github.com/srikrsna/protoc-gen-gotag/tagger"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -24,9 +25,9 @@ const (
 
 type Role struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            *v1.UUID               `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Id            *v1.UUID               `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty" bun:"type:uuid"`
 	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	PermissionIds []*v1.UUID             `protobuf:"bytes,3,rep,name=permission_ids,json=permissionIds,proto3" json:"permission_ids,omitempty"`
+	PermissionIds []*v1.UUID             `protobuf:"bytes,3,rep,name=permission_ids,json=permissionIds,proto3" json:"permission_ids,omitempty" bun:"type:uuid[]"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -86,11 +87,11 @@ var File_access_v1_role_proto protoreflect.FileDescriptor
 
 const file_access_v1_role_proto_rawDesc = "" +
 	"\n" +
-	"\x14access/v1/role.proto\x12\taccess.v1\x1a\x14common/v1/uuid.proto\"s\n" +
-	"\x04Role\x12\x1f\n" +
-	"\x02id\x18\x01 \x01(\v2\x0f.common.v1.UUIDR\x02id\x12\x12\n" +
-	"\x04name\x18\x02 \x01(\tR\x04name\x126\n" +
-	"\x0epermission_ids\x18\x03 \x03(\v2\x0f.common.v1.UUIDR\rpermissionIdsB\x91\x01\n" +
+	"\x14access/v1/role.proto\x12\taccess.v1\x1a\x14common/v1/uuid.proto\x1a\x13tagger/tagger.proto\"\xa1\x01\n" +
+	"\x04Role\x125\n" +
+	"\x02id\x18\x01 \x01(\v2\x0f.common.v1.UUIDB\x14\x9a\x84\x9e\x03\x0fbun:\"type:uuid\"R\x02id\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12N\n" +
+	"\x0epermission_ids\x18\x03 \x03(\v2\x0f.common.v1.UUIDB\x16\x9a\x84\x9e\x03\x11bun:\"type:uuid[]\"R\rpermissionIdsB\x91\x01\n" +
 	"\rcom.access.v1B\tRoleProtoP\x01Z0github.com/librehygieia/gopkg/access/v1;accessv1\xa2\x02\x03AXX\xaa\x02\tAccess.V1\xca\x02\tAccess\\V1\xe2\x02\x15Access\\V1\\GPBMetadata\xea\x02\n" +
 	"Access::V1b\x06proto3"
 

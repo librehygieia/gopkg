@@ -8,6 +8,7 @@ package userv1
 
 import (
 	v1 "github.com/librehygieia/gopkg/common/v1"
+	_ "github.com/srikrsna/protoc-gen-gotag/tagger"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	structpb "google.golang.org/protobuf/types/known/structpb"
@@ -71,11 +72,11 @@ func (CredentialType) EnumDescriptor() ([]byte, []int) {
 
 type User struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            *v1.UUID               `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Id            *v1.UUID               `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty" bun:"type:uuid,pk"`
 	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	CreatedAt     *v1.Time               `protobuf:"bytes,3,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
-	UpdatedAt     *v1.Time               `protobuf:"bytes,4,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
-	DeletedAt     *v1.Time               `protobuf:"bytes,5,opt,name=deleted_at,json=deletedAt,proto3,oneof" json:"deleted_at,omitempty"`
+	CreatedAt     *v1.Time               `protobuf:"bytes,3,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty" bun:"type:timestamptz"`
+	UpdatedAt     *v1.Time               `protobuf:"bytes,4,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty" bun:"type:timestamptz"`
+	DeletedAt     *v1.Time               `protobuf:"bytes,5,opt,name=deleted_at,json=deletedAt,proto3,oneof" json:"deleted_at,omitempty" bun:"type:timestamptz,soft_delete,nullzero"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -147,9 +148,9 @@ func (x *User) GetDeletedAt() *v1.Time {
 
 type UserCredential struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	UserId        *v1.UUID               `protobuf:"bytes,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	UserId        *v1.UUID               `protobuf:"bytes,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty" bun:"type:uuid"`
 	Type          CredentialType         `protobuf:"varint,2,opt,name=type,proto3,enum=user.v1.CredentialType" json:"type,omitempty"`
-	Data          *structpb.Value        `protobuf:"bytes,3,opt,name=data,proto3" json:"data,omitempty"`
+	Data          *structpb.Value        `protobuf:"bytes,3,opt,name=data,proto3" json:"data,omitempty" bun:"type:jsonb"`
 	CreatedAt     *v1.Time               `protobuf:"bytes,4,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
 	UpdatedAt     *v1.Time               `protobuf:"bytes,5,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -277,21 +278,21 @@ var File_user_v1_user_proto protoreflect.FileDescriptor
 
 const file_user_v1_user_proto_rawDesc = "" +
 	"\n" +
-	"\x12user/v1/user.proto\x12\auser.v1\x1a\x14common/v1/time.proto\x1a\x14common/v1/uuid.proto\x1a\x1cgoogle/protobuf/struct.proto\"\xdf\x01\n" +
-	"\x04User\x12\x1f\n" +
-	"\x02id\x18\x01 \x01(\v2\x0f.common.v1.UUIDR\x02id\x12\x12\n" +
-	"\x04name\x18\x02 \x01(\tR\x04name\x12.\n" +
+	"\x12user/v1/user.proto\x12\auser.v1\x1a\x14common/v1/time.proto\x1a\x14common/v1/uuid.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x13tagger/tagger.proto\"\xe4\x02\n" +
+	"\x04User\x128\n" +
+	"\x02id\x18\x01 \x01(\v2\x0f.common.v1.UUIDB\x17\x9a\x84\x9e\x03\x12bun:\"type:uuid,pk\"R\x02id\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12K\n" +
 	"\n" +
-	"created_at\x18\x03 \x01(\v2\x0f.common.v1.TimeR\tcreatedAt\x12.\n" +
+	"created_at\x18\x03 \x01(\v2\x0f.common.v1.TimeB\x1b\x9a\x84\x9e\x03\x16bun:\"type:timestamptz\"R\tcreatedAt\x12K\n" +
 	"\n" +
-	"updated_at\x18\x04 \x01(\v2\x0f.common.v1.TimeR\tupdatedAt\x123\n" +
+	"updated_at\x18\x04 \x01(\v2\x0f.common.v1.TimeB\x1b\x9a\x84\x9e\x03\x16bun:\"type:timestamptz\"R\tupdatedAt\x12e\n" +
 	"\n" +
-	"deleted_at\x18\x05 \x01(\v2\x0f.common.v1.TimeH\x00R\tdeletedAt\x88\x01\x01B\r\n" +
-	"\v_deleted_at\"\xf3\x01\n" +
-	"\x0eUserCredential\x12(\n" +
-	"\auser_id\x18\x01 \x01(\v2\x0f.common.v1.UUIDR\x06userId\x12+\n" +
-	"\x04type\x18\x02 \x01(\x0e2\x17.user.v1.CredentialTypeR\x04type\x12*\n" +
-	"\x04data\x18\x03 \x01(\v2\x16.google.protobuf.ValueR\x04data\x12.\n" +
+	"deleted_at\x18\x05 \x01(\v2\x0f.common.v1.TimeB0\x9a\x84\x9e\x03+bun:\"type:timestamptz,soft_delete,nullzero\"H\x00R\tdeletedAt\x88\x01\x01B\r\n" +
+	"\v_deleted_at\"\xa0\x02\n" +
+	"\x0eUserCredential\x12>\n" +
+	"\auser_id\x18\x01 \x01(\v2\x0f.common.v1.UUIDB\x14\x9a\x84\x9e\x03\x0fbun:\"type:uuid\"R\x06userId\x12+\n" +
+	"\x04type\x18\x02 \x01(\x0e2\x17.user.v1.CredentialTypeR\x04type\x12A\n" +
+	"\x04data\x18\x03 \x01(\v2\x16.google.protobuf.ValueB\x15\x9a\x84\x9e\x03\x10bun:\"type:jsonb\"R\x04data\x12.\n" +
 	"\n" +
 	"created_at\x18\x04 \x01(\v2\x0f.common.v1.TimeR\tcreatedAt\x12.\n" +
 	"\n" +
