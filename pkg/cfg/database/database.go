@@ -38,10 +38,7 @@ func Init() {
 	))
 	db := bun.NewDB(sqldb, pgdialect.New())
 
-	ctx, cancel := context.WithTimeout(
-		context.Background(),
-		3*time.Second,
-	)
+	ctx, cancel := context.WithTimeout(context.Background(), time.Second*3)
 	defer cancel()
 
 	if err := sqldb.PingContext(ctx); err != nil {
