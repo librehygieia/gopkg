@@ -1,0 +1,6 @@
+log:
+  level: info
+application:
+  user:
+    listen: ":80"
+    database: "postgres://postgres:postgres@database:5432/postgres?sslmode=disable&TimeZone=Asia/Shanghai"
