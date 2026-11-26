@@ -8,6 +8,23 @@ import (
 	"go.yaml.in/yaml/v4"
 )
 
+var std Cfg
+
+func Init(cfgPath string) {
+	c, err := Load(cfgPath)
+	if err != nil {
+		slog.Error(
+			"failed to load confiuration",
+			slog.Any("error", err),
+		)
+		os.Exit(1)
+	}
+
+	std = c
+}
+
+func Default() Cfg { return std }
+
 type Cfg interface {
 	Get(key string, prefix ...string) (any, bool)
 }
