@@ -4,7 +4,7 @@ go 1.27.4
 
 require (
 	connectrpc.com/connect/v2 v2.2.0
-	github.com/scholar7r/sugar v0.0.0-20261126164524-735e1ac1ae03
+	github.com/scholar7r/sugar v0.0.0-20261218101807-2208e225ff04
 	github.com/srikrsna/protoc-gen-gotag v1.0.2
 	github.com/uptrace/bun v1.3.0
 	github.com/uptrace/bun/dialect/pgdialect v1.3.0
