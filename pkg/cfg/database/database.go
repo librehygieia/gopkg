@@ -3,8 +3,7 @@ package database
 import (
 	"context"
 	"database/sql"
-	"log/slog"
-	"os"
+	"fmt"
 	"time"
 
 	"github.com/librehygieia/gopkg/pkg/cfg"
@@ -16,21 +15,17 @@ import (
 
 var std *bun.DB
 
-func Init() {
+func Init() error {
 	appName := buildinfo.AppName()
-	dsn, ok := cfg.Default().Get("database", "application/"+appName)
+	key := fmt.Sprintf("application/%s", appName)
+	dsn, ok := cfg.Default().Get("database", key)
 	if !ok {
-		slog.Error(
-			"key not found",
-			slog.String("key", "application/"+appName+"/database"),
-		)
-		os.Exit(1)
+		return fmt.Errorf("key [%q] not found", "application/"+key)
 	}
 
 	v, ok := dsn.(string)
 	if !ok {
-		slog.Error("invalid database configuration")
-		os.Exit(1)
+		return fmt.Errorf("key [%q] contains invalid value", "application/"+key)
 	}
 
 	sqldb := sql.OpenDB(pgdriver.NewConnector(
@@ -42,15 +37,13 @@ func Init() {
 	defer cancel()
 
 	if err := sqldb.PingContext(ctx); err != nil {
-		slog.Error(
-			"failed to connect database",
-			slog.Any("error", err),
-		)
 		_ = sqldb.Close()
-		os.Exit(1)
+		return err
 	}
 
 	std = db
+
+	return nil
 }
 
 func Default() *bun.DB { return std }
