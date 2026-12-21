@@ -17,12 +17,12 @@ import (
 var std *bun.DB
 
 func Init() {
-	appname := buildinfo.AppName()
-	dsn, ok := cfg.Default().Get("database", "application/"+appname)
+	appName := buildinfo.AppName()
+	dsn, ok := cfg.Default().Get("database", "application/"+appName)
 	if !ok {
 		slog.Error(
 			"key not found",
-			slog.String("key", "application/"+appname+"/database"),
+			slog.String("key", "application/"+appName+"/database"),
 		)
 		os.Exit(1)
 	}
