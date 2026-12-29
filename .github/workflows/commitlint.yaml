@@ -1,0 +1,13 @@
+name: Lint Commit Messages
+on: [pull_request]
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  commitlint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: Commitlint
+        uses: step-security/commitlint-github-action@v6
