@@ -202,6 +202,8 @@ type ListResourceRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Pagination    *v1.Pagination         `protobuf:"bytes,1,opt,name=pagination,proto3,oneof" json:"pagination,omitempty"`
 	Id            []*v1.UUID             `protobuf:"bytes,2,rep,name=id,proto3" json:"id,omitempty"`
+	Name          *string                `protobuf:"bytes,3,opt,name=name,proto3,oneof" json:"name,omitempty"`
+	Type          *ResourceType          `protobuf:"varint,4,opt,name=type,proto3,enum=rag.v1.ResourceType,oneof" json:"type,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -248,6 +250,20 @@ func (x *ListResourceRequest) GetId() []*v1.UUID {
 		return x.Id
 	}
 	return nil
+}
+
+func (x *ListResourceRequest) GetName() string {
+	if x != nil && x.Name != nil {
+		return *x.Name
+	}
+	return ""
+}
+
+func (x *ListResourceRequest) GetType() ResourceType {
+	if x != nil && x.Type != nil {
+		return *x.Type
+	}
+	return ResourceType_RESOURCE_TYPE_UNSPECIFIED
 }
 
 type ListResourceResponse struct {
@@ -410,13 +426,17 @@ const file_rag_v1_resource_service_proto_rawDesc = "" +
 	"\x16CreateResourceResponse\"8\n" +
 	"\x15DeleteResourceRequest\x12\x1f\n" +
 	"\x02id\x18\x01 \x03(\v2\x0f.common.v1.UUIDR\x02id\"\x18\n" +
-	"\x16DeleteResourceResponse\"\x81\x01\n" +
+	"\x16DeleteResourceResponse\"\xdb\x01\n" +
 	"\x13ListResourceRequest\x12:\n" +
 	"\n" +
 	"pagination\x18\x01 \x01(\v2\x15.common.v1.PaginationH\x00R\n" +
 	"pagination\x88\x01\x01\x12\x1f\n" +
-	"\x02id\x18\x02 \x03(\v2\x0f.common.v1.UUIDR\x02idB\r\n" +
-	"\v_pagination\"R\n" +
+	"\x02id\x18\x02 \x03(\v2\x0f.common.v1.UUIDR\x02id\x12\x17\n" +
+	"\x04name\x18\x03 \x01(\tH\x01R\x04name\x88\x01\x01\x12-\n" +
+	"\x04type\x18\x04 \x01(\x0e2\x14.rag.v1.ResourceTypeH\x02R\x04type\x88\x01\x01B\r\n" +
+	"\v_paginationB\a\n" +
+	"\x05_nameB\a\n" +
+	"\x05_type\"R\n" +
 	"\x14ListResourceResponse\x12\x14\n" +
 	"\x05count\x18\x01 \x01(\x03R\x05count\x12$\n" +
 	"\x04data\x18\x02 \x03(\v2\x10.rag.v1.ResourceR\x04data\"v\n" +
@@ -467,22 +487,23 @@ var file_rag_v1_resource_service_proto_depIdxs = []int32{
 	10, // 2: rag.v1.DeleteResourceRequest.id:type_name -> common.v1.UUID
 	11, // 3: rag.v1.ListResourceRequest.pagination:type_name -> common.v1.Pagination
 	10, // 4: rag.v1.ListResourceRequest.id:type_name -> common.v1.UUID
-	12, // 5: rag.v1.ListResourceResponse.data:type_name -> rag.v1.Resource
-	10, // 6: rag.v1.UpdateResourceRequest.id:type_name -> common.v1.UUID
-	9,  // 7: rag.v1.UpdateResourceRequest.data:type_name -> rag.v1.ResourceData
-	0,  // 8: rag.v1.ResourceService.CreateResource:input_type -> rag.v1.CreateResourceRequest
-	2,  // 9: rag.v1.ResourceService.DeleteResource:input_type -> rag.v1.DeleteResourceRequest
-	4,  // 10: rag.v1.ResourceService.ListResource:input_type -> rag.v1.ListResourceRequest
-	6,  // 11: rag.v1.ResourceService.UpdateResource:input_type -> rag.v1.UpdateResourceRequest
-	1,  // 12: rag.v1.ResourceService.CreateResource:output_type -> rag.v1.CreateResourceResponse
-	3,  // 13: rag.v1.ResourceService.DeleteResource:output_type -> rag.v1.DeleteResourceResponse
-	5,  // 14: rag.v1.ResourceService.ListResource:output_type -> rag.v1.ListResourceResponse
-	7,  // 15: rag.v1.ResourceService.UpdateResource:output_type -> rag.v1.UpdateResourceResponse
-	12, // [12:16] is the sub-list for method output_type
-	8,  // [8:12] is the sub-list for method input_type
-	8,  // [8:8] is the sub-list for extension type_name
-	8,  // [8:8] is the sub-list for extension extendee
-	0,  // [0:8] is the sub-list for field type_name
+	8,  // 5: rag.v1.ListResourceRequest.type:type_name -> rag.v1.ResourceType
+	12, // 6: rag.v1.ListResourceResponse.data:type_name -> rag.v1.Resource
+	10, // 7: rag.v1.UpdateResourceRequest.id:type_name -> common.v1.UUID
+	9,  // 8: rag.v1.UpdateResourceRequest.data:type_name -> rag.v1.ResourceData
+	0,  // 9: rag.v1.ResourceService.CreateResource:input_type -> rag.v1.CreateResourceRequest
+	2,  // 10: rag.v1.ResourceService.DeleteResource:input_type -> rag.v1.DeleteResourceRequest
+	4,  // 11: rag.v1.ResourceService.ListResource:input_type -> rag.v1.ListResourceRequest
+	6,  // 12: rag.v1.ResourceService.UpdateResource:input_type -> rag.v1.UpdateResourceRequest
+	1,  // 13: rag.v1.ResourceService.CreateResource:output_type -> rag.v1.CreateResourceResponse
+	3,  // 14: rag.v1.ResourceService.DeleteResource:output_type -> rag.v1.DeleteResourceResponse
+	5,  // 15: rag.v1.ResourceService.ListResource:output_type -> rag.v1.ListResourceResponse
+	7,  // 16: rag.v1.ResourceService.UpdateResource:output_type -> rag.v1.UpdateResourceResponse
+	13, // [13:17] is the sub-list for method output_type
+	9,  // [9:13] is the sub-list for method input_type
+	9,  // [9:9] is the sub-list for extension type_name
+	9,  // [9:9] is the sub-list for extension extendee
+	0,  // [0:9] is the sub-list for field type_name
 }
 
 func init() { file_rag_v1_resource_service_proto_init() }

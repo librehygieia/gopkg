@@ -11,6 +11,7 @@ import (
 	_ "github.com/srikrsna/protoc-gen-gotag/tagger"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
+	anypb "google.golang.org/protobuf/types/known/anypb"
 	structpb "google.golang.org/protobuf/types/known/structpb"
 	reflect "reflect"
 	sync "sync"
@@ -110,7 +111,7 @@ func (x *Chat) GetDeletedAt() *v1.Time {
 
 type ChatData struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	ResourceId    *v1.UUID               `protobuf:"bytes,1,opt,name=resource_id,json=resourceId,proto3" json:"resource_id,omitempty"`
+	ResourceId    []*v1.UUID             `protobuf:"bytes,1,rep,name=resource_id,json=resourceId,proto3" json:"resource_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -145,7 +146,7 @@ func (*ChatData) Descriptor() ([]byte, []int) {
 	return file_rag_v1_chat_proto_rawDescGZIP(), []int{1}
 }
 
-func (x *ChatData) GetResourceId() *v1.UUID {
+func (x *ChatData) GetResourceId() []*v1.UUID {
 	if x != nil {
 		return x.ResourceId
 	}
@@ -159,9 +160,10 @@ type Message struct {
 	Role          string                 `protobuf:"bytes,3,opt,name=role,proto3" json:"role,omitempty"`
 	Content       string                 `protobuf:"bytes,4,opt,name=content,proto3" json:"content,omitempty"`
 	TopK          *uint32                `protobuf:"varint,5,opt,name=top_k,json=topK,proto3,oneof" json:"top_k,omitempty"`
-	CreatedAt     *v1.Time               `protobuf:"bytes,6,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty" bun:"type:timestamptz"`
-	UpdatedAt     *v1.Time               `protobuf:"bytes,7,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty" bun:"type:timestamptz"`
-	DeletedAt     *v1.Time               `protobuf:"bytes,8,opt,name=deleted_at,json=deletedAt,proto3,oneof" json:"deleted_at,omitempty" bun:"type:timestamptz,soft_delete,nullzero"`
+	Metadata      map[string]*anypb.Any  `protobuf:"bytes,6,rep,name=metadata,proto3" json:"metadata,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value" bun:"type:jsonb"`
+	CreatedAt     *v1.Time               `protobuf:"bytes,7,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty" bun:"type:timestamptz"`
+	UpdatedAt     *v1.Time               `protobuf:"bytes,8,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty" bun:"type:timestamptz"`
+	DeletedAt     *v1.Time               `protobuf:"bytes,9,opt,name=deleted_at,json=deletedAt,proto3,oneof" json:"deleted_at,omitempty" bun:"type:timestamptz,soft_delete,nullzero"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -231,6 +233,13 @@ func (x *Message) GetTopK() uint32 {
 	return 0
 }
 
+func (x *Message) GetMetadata() map[string]*anypb.Any {
+	if x != nil {
+		return x.Metadata
+	}
+	return nil
+}
+
 func (x *Message) GetCreatedAt() *v1.Time {
 	if x != nil {
 		return x.CreatedAt
@@ -256,7 +265,7 @@ var File_rag_v1_chat_proto protoreflect.FileDescriptor
 
 const file_rag_v1_chat_proto_rawDesc = "" +
 	"\n" +
-	"\x11rag/v1/chat.proto\x12\x06rag.v1\x1a\x14common/v1/time.proto\x1a\x14common/v1/uuid.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x13tagger/tagger.proto\"\xa7\x03\n" +
+	"\x11rag/v1/chat.proto\x12\x06rag.v1\x1a\x14common/v1/time.proto\x1a\x14common/v1/uuid.proto\x1a\x19google/protobuf/any.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x13tagger/tagger.proto\"\xa7\x03\n" +
 	"\x04Chat\x128\n" +
 	"\x02id\x18\x01 \x01(\v2\x0f.common.v1.UUIDB\x17\x9a\x84\x9e\x03\x12bun:\"type:uuid,pk\"R\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12A\n" +
@@ -269,20 +278,24 @@ const file_rag_v1_chat_proto_rawDesc = "" +
 	"deleted_at\x18\x06 \x01(\v2\x0f.common.v1.TimeB0\x9a\x84\x9e\x03+bun:\"type:timestamptz,soft_delete,nullzero\"H\x00R\tdeletedAt\x88\x01\x01B\r\n" +
 	"\v_deleted_at\"<\n" +
 	"\bChatData\x120\n" +
-	"\vresource_id\x18\x01 \x01(\v2\x0f.common.v1.UUIDR\n" +
-	"resourceId\"\xe5\x03\n" +
+	"\vresource_id\x18\x01 \x03(\v2\x0f.common.v1.UUIDR\n" +
+	"resourceId\"\x8a\x05\n" +
 	"\aMessage\x128\n" +
 	"\x02id\x18\x01 \x01(\v2\x0f.common.v1.UUIDB\x17\x9a\x84\x9e\x03\x12bun:\"type:uuid,pk\"R\x02id\x12>\n" +
 	"\achat_id\x18\x02 \x01(\v2\x0f.common.v1.UUIDB\x14\x9a\x84\x9e\x03\x0fbun:\"type:uuid\"R\x06chatId\x12\x12\n" +
 	"\x04role\x18\x03 \x01(\tR\x04role\x12\x18\n" +
 	"\acontent\x18\x04 \x01(\tR\acontent\x12\x18\n" +
-	"\x05top_k\x18\x05 \x01(\rH\x00R\x04topK\x88\x01\x01\x12K\n" +
+	"\x05top_k\x18\x05 \x01(\rH\x00R\x04topK\x88\x01\x01\x12P\n" +
+	"\bmetadata\x18\x06 \x03(\v2\x1d.rag.v1.Message.MetadataEntryB\x15\x9a\x84\x9e\x03\x10bun:\"type:jsonb\"R\bmetadata\x12K\n" +
 	"\n" +
-	"created_at\x18\x06 \x01(\v2\x0f.common.v1.TimeB\x1b\x9a\x84\x9e\x03\x16bun:\"type:timestamptz\"R\tcreatedAt\x12K\n" +
+	"created_at\x18\a \x01(\v2\x0f.common.v1.TimeB\x1b\x9a\x84\x9e\x03\x16bun:\"type:timestamptz\"R\tcreatedAt\x12K\n" +
 	"\n" +
-	"updated_at\x18\a \x01(\v2\x0f.common.v1.TimeB\x1b\x9a\x84\x9e\x03\x16bun:\"type:timestamptz\"R\tupdatedAt\x12e\n" +
+	"updated_at\x18\b \x01(\v2\x0f.common.v1.TimeB\x1b\x9a\x84\x9e\x03\x16bun:\"type:timestamptz\"R\tupdatedAt\x12e\n" +
 	"\n" +
-	"deleted_at\x18\b \x01(\v2\x0f.common.v1.TimeB0\x9a\x84\x9e\x03+bun:\"type:timestamptz,soft_delete,nullzero\"H\x01R\tdeletedAt\x88\x01\x01B\b\n" +
+	"deleted_at\x18\t \x01(\v2\x0f.common.v1.TimeB0\x9a\x84\x9e\x03+bun:\"type:timestamptz,soft_delete,nullzero\"H\x01R\tdeletedAt\x88\x01\x01\x1aQ\n" +
+	"\rMetadataEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12*\n" +
+	"\x05value\x18\x02 \x01(\v2\x14.google.protobuf.AnyR\x05value:\x028\x01B\b\n" +
 	"\x06_top_kB\r\n" +
 	"\v_deleted_atB|\n" +
 	"\n" +
@@ -300,32 +313,36 @@ func file_rag_v1_chat_proto_rawDescGZIP() []byte {
 	return file_rag_v1_chat_proto_rawDescData
 }
 
-var file_rag_v1_chat_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
+var file_rag_v1_chat_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
 var file_rag_v1_chat_proto_goTypes = []any{
 	(*Chat)(nil),           // 0: rag.v1.Chat
 	(*ChatData)(nil),       // 1: rag.v1.ChatData
 	(*Message)(nil),        // 2: rag.v1.Message
-	(*v1.UUID)(nil),        // 3: common.v1.UUID
-	(*structpb.Value)(nil), // 4: google.protobuf.Value
-	(*v1.Time)(nil),        // 5: common.v1.Time
+	nil,                    // 3: rag.v1.Message.MetadataEntry
+	(*v1.UUID)(nil),        // 4: common.v1.UUID
+	(*structpb.Value)(nil), // 5: google.protobuf.Value
+	(*v1.Time)(nil),        // 6: common.v1.Time
+	(*anypb.Any)(nil),      // 7: google.protobuf.Any
 }
 var file_rag_v1_chat_proto_depIdxs = []int32{
-	3,  // 0: rag.v1.Chat.id:type_name -> common.v1.UUID
-	4,  // 1: rag.v1.Chat.data:type_name -> google.protobuf.Value
-	5,  // 2: rag.v1.Chat.created_at:type_name -> common.v1.Time
-	5,  // 3: rag.v1.Chat.updated_at:type_name -> common.v1.Time
-	5,  // 4: rag.v1.Chat.deleted_at:type_name -> common.v1.Time
-	3,  // 5: rag.v1.ChatData.resource_id:type_name -> common.v1.UUID
-	3,  // 6: rag.v1.Message.id:type_name -> common.v1.UUID
-	3,  // 7: rag.v1.Message.chat_id:type_name -> common.v1.UUID
-	5,  // 8: rag.v1.Message.created_at:type_name -> common.v1.Time
-	5,  // 9: rag.v1.Message.updated_at:type_name -> common.v1.Time
-	5,  // 10: rag.v1.Message.deleted_at:type_name -> common.v1.Time
-	11, // [11:11] is the sub-list for method output_type
-	11, // [11:11] is the sub-list for method input_type
-	11, // [11:11] is the sub-list for extension type_name
-	11, // [11:11] is the sub-list for extension extendee
-	0,  // [0:11] is the sub-list for field type_name
+	4,  // 0: rag.v1.Chat.id:type_name -> common.v1.UUID
+	5,  // 1: rag.v1.Chat.data:type_name -> google.protobuf.Value
+	6,  // 2: rag.v1.Chat.created_at:type_name -> common.v1.Time
+	6,  // 3: rag.v1.Chat.updated_at:type_name -> common.v1.Time
+	6,  // 4: rag.v1.Chat.deleted_at:type_name -> common.v1.Time
+	4,  // 5: rag.v1.ChatData.resource_id:type_name -> common.v1.UUID
+	4,  // 6: rag.v1.Message.id:type_name -> common.v1.UUID
+	4,  // 7: rag.v1.Message.chat_id:type_name -> common.v1.UUID
+	3,  // 8: rag.v1.Message.metadata:type_name -> rag.v1.Message.MetadataEntry
+	6,  // 9: rag.v1.Message.created_at:type_name -> common.v1.Time
+	6,  // 10: rag.v1.Message.updated_at:type_name -> common.v1.Time
+	6,  // 11: rag.v1.Message.deleted_at:type_name -> common.v1.Time
+	7,  // 12: rag.v1.Message.MetadataEntry.value:type_name -> google.protobuf.Any
+	13, // [13:13] is the sub-list for method output_type
+	13, // [13:13] is the sub-list for method input_type
+	13, // [13:13] is the sub-list for extension type_name
+	13, // [13:13] is the sub-list for extension extendee
+	0,  // [0:13] is the sub-list for field type_name
 }
 
 func init() { file_rag_v1_chat_proto_init() }
@@ -341,7 +358,7 @@ func file_rag_v1_chat_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_rag_v1_chat_proto_rawDesc), len(file_rag_v1_chat_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   3,
+			NumMessages:   4,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
